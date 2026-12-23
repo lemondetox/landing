@@ -16,7 +16,386 @@
     <link rel="stylesheet" href="style.css">
     
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gmarket-sans@1.0.0/fonts.css">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- [테마 리뉴얼] 샤랄라 핑크(Blush Rose & Glassmorphism) 오버라이드 스타일 -->
+    <style>
+        :root {
+            --pink-bg-soft: #fff6f9;
+            --pink-bg-mid: #ffeaf2;
+            --pink-bg-deep: #ffdbe8;
+            --pink-accent: #ff5e95;
+            --pink-accent-light: #ff8fb8;
+            --pink-accent-dark: #d6336c;
+            --pink-text-main: #3b232e;
+            --pink-text-sub: #735463;
+            --pink-border: rgba(255, 126, 179, 0.28);
+            --pink-glow: 0 14px 36px rgba(255, 107, 157, 0.14);
+            --pink-glow-hover: 0 20px 44px rgba(255, 94, 149, 0.24);
+            --ease-luxury: cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        body {
+            background-color: var(--pink-bg-soft) !important;
+            color: var(--pink-text-main) !important;
+            overflow-x: hidden;
+        }
+
+        /* 1. Hero 섹션: 몽환적인 로즈 블러쉬 오버레이 */
+        .hero-overlay {
+            background: radial-gradient(
+                circle at 50% 45%,
+                rgba(255, 248, 251, 0.78) 0%,
+                rgba(255, 232, 241, 0.88) 65%,
+                rgba(255, 245, 249, 0.96) 100%
+            ) !important;
+        }
+
+        .hero-with-brand span {
+            background: linear-gradient(135deg, #ff6b9d, #ff9a9e) !important;
+            color: #ffffff !important;
+            padding: 5px 16px;
+            border-radius: 999px;
+            box-shadow: 0 6px 18px rgba(255, 107, 157, 0.28);
+            letter-spacing: 0.06em;
+        }
+
+        .hero-sub-title {
+            color: var(--pink-text-main) !important;
+        }
+
+        .hero-desc {
+            color: var(--pink-text-sub) !important;
+        }
+
+        .hero-desc .highlight {
+            background: linear-gradient(transparent 58%, rgba(255, 154, 192, 0.38) 58%) !important;
+            color: var(--pink-accent-dark) !important;
+            font-weight: 700;
+            padding: 0 4px;
+        }
+
+        /* 핵심 CTA 버튼 (절제된 쉬머 광택 + 핑크 글로우) */
+        .hero .btn,
+        .btn-submit {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff4d88 55%, #ff85b3 100%) !important;
+            color: #ffffff !important;
+            border: none !important;
+            box-shadow: 0 12px 28px rgba(255, 77, 136, 0.32) !important;
+            transition: all 0.4s var(--ease-luxury) !important;
+        }
+
+        .hero .btn::after,
+        .btn-submit::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(
+                110deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.42) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-22deg);
+            animation: softShimmer 3.8s infinite ease-in-out;
+        }
+
+        @keyframes softShimmer {
+            0% { left: -120%; }
+            45%, 100% { left: 160%; }
+        }
+
+        .hero .btn:hover,
+        .btn-submit:hover {
+            transform: translateY(-4px) !important;
+            box-shadow: 0 18px 36px rgba(255, 77, 136, 0.44) !important;
+            filter: brightness(1.04);
+        }
+
+        /* 2. 기존 다크 테마 래퍼 -> 샤랄라 핑크 오로라 배경으로 전면 전환 */
+        .dark-theme-wrapper {
+            background: linear-gradient(
+                180deg,
+                #fff4f8 0%,
+                #ffe8f1 38%,
+                #fff2f7 72%,
+                #ffeaf3 100%
+            ) !important;
+            color: var(--pink-text-main) !important;
+            position: relative;
+        }
+
+        .specialties-bg,
+        .activity-section,
+        .recruitment-info-section {
+            background: transparent !important;
+        }
+
+        /* 섹션 타이틀 */
+        .section-title-pink {
+            text-align: center;
+            margin-bottom: 48px;
+            color: var(--pink-text-main) !important;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ff4d88 0%, #ff85a2 55%, #c77dff 100%) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+        }
+
+        /* 3. Support System 상단 3단 카드 & 하단 상세 카드 (화이트 글래스 + 핑크 글로우) */
+        .intro-card,
+        .spec-card {
+            background: rgba(255, 255, 255, 0.82) !important;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--pink-border) !important;
+            border-radius: 18px !important;
+            box-shadow: var(--pink-glow) !important;
+            transition: all 0.4s var(--ease-luxury) !important;
+        }
+
+        .intro-card:hover,
+        .spec-card:hover {
+            transform: translateY(-6px) !important;
+            border-color: rgba(255, 94, 149, 0.55) !important;
+            box-shadow: var(--pink-glow-hover) !important;
+            background: rgba(255, 255, 255, 0.96) !important;
+        }
+
+        .intro-card {
+            border-left: 4px solid var(--pink-accent) !important;
+        }
+
+        .intro-card h4,
+        .spec-card h3 {
+            color: var(--pink-text-main) !important;
+        }
+
+        .intro-card p,
+        .spec-card .spec-desc {
+            color: var(--pink-text-sub) !important;
+        }
+
+        .spec-card .spec-title {
+            color: var(--pink-accent-dark) !important;
+            font-weight: 700;
+        }
+
+        /* 넘버링 포인트 컬러 (로즈 / 피치 / 라벤더 파스텔 조화) */
+        .biz-icon.id-color { color: #ff5e95 !important; }
+        .biz-icon.time-color { color: #ff85a2 !important; }
+        .biz-icon.pay-color { color: #c77dff !important; }
+
+        /* 4. 개인 활동 과정 스텝 카드 */
+        .step-item {
+            background: rgba(255, 255, 255, 0.88) !important;
+            border: 1px solid var(--pink-border) !important;
+            border-radius: 16px !important;
+            box-shadow: 0 10px 26px rgba(255, 118, 162, 0.12) !important;
+            transition: all 0.4s var(--ease-luxury) !important;
+        }
+
+        .step-item:hover {
+            transform: translateY(-5px) !important;
+            border-color: var(--pink-accent) !important;
+            box-shadow: 0 16px 32px rgba(255, 94, 149, 0.22) !important;
+        }
+
+        .step-num {
+            color: var(--pink-accent) !important;
+            font-weight: 800;
+        }
+
+        .step-text {
+            color: var(--pink-text-main) !important;
+            font-weight: 700;
+        }
+
+        .step-arrow {
+            border-color: var(--pink-accent-light) !important;
+            opacity: 0.75;
+        }
+
+        /* 5. CREATOR 섭외 정보 안내 섹션 (글래스 카드) */
+        .recruitment-info-section {
+            border-top: 1px solid rgba(255, 138, 175, 0.22) !important;
+            padding: 80px 0 60px 0 !important;
+        }
+
+        .pink-info-box {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 40px 36px;
+            border-radius: 20px;
+            border: 1px solid var(--pink-border);
+            box-shadow: var(--pink-glow);
+            color: var(--pink-text-main);
+            font-family: 'Noto Sans KR', sans-serif;
+            line-height: 1.8;
+        }
+
+        .pink-info-lead {
+            margin-bottom: 26px;
+            font-size: 0.95rem;
+            color: var(--pink-text-sub);
+            border-bottom: 1px solid rgba(255, 138, 175, 0.22);
+            padding-bottom: 16px;
+            text-align: center;
+        }
+
+        .pink-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            font-size: 0.95rem;
+        }
+
+        .pink-info-row {
+            display: flex;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 138, 175, 0.16);
+            padding-bottom: 14px;
+        }
+
+        .pink-info-row:last-child {
+            border-bottom: none;
+            padding-bottom: 4px;
+        }
+
+        .pink-info-label {
+            width: 28%;
+            min-width: 110px;
+            font-weight: 700;
+            color: var(--pink-accent-dark);
+        }
+
+        .pink-info-value {
+            width: 72%;
+            color: var(--pink-text-main);
+        }
+
+        .pink-info-highlight {
+            color: var(--pink-accent);
+            font-weight: 700;
+        }
+
+        .pink-info-notice {
+            background: linear-gradient(135deg, #fff5f8 0%, #ffedf4 100%);
+            padding: 20px 22px;
+            border-radius: 14px;
+            font-size: 0.86rem;
+            color: var(--pink-text-sub);
+            margin-top: 28px;
+            border: 1px dashed rgba(255, 94, 149, 0.42);
+        }
+
+        .pink-info-notice-title {
+            margin: 0 0 8px 0;
+            font-weight: 700;
+            color: var(--pink-accent-dark);
+        }
+
+        /* 6. 지원서 작성 섹션 (CREATE YOUR VALUE) */
+        .apply-section {
+            background: linear-gradient(180deg, #fff8fb 0%, #fff1f6 100%) !important;
+        }
+
+        .apply-section h2 {
+            color: var(--pink-text-main) !important;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.95) !important;
+            border: 1px solid var(--pink-border) !important;
+            border-radius: 22px !important;
+            box-shadow: 0 18px 46px rgba(255, 118, 162, 0.14) !important;
+        }
+
+        .contact-form label {
+            color: var(--pink-text-main) !important;
+        }
+
+        .contact-form label span,
+        .contact-form .required {
+            color: var(--pink-accent) !important;
+        }
+
+        .contact-form input[type="text"],
+        .contact-form input[type="tel"],
+        .contact-form textarea {
+            background-color: #fff9fb !important;
+            border: 1px solid rgba(255, 138, 175, 0.3) !important;
+            border-radius: 10px !important;
+            color: var(--pink-text-main) !important;
+            transition: all 0.3s var(--ease-luxury) !important;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none !important;
+            background-color: #ffffff !important;
+            border-color: var(--pink-accent) !important;
+            box-shadow: 0 0 0 4px rgba(255, 94, 149, 0.15) !important;
+        }
+
+        /* 7. 푸터: 부드러운 로즈 블러쉬 마감 */
+        .site-footer {
+            background: linear-gradient(180deg, #ffe9f1 0%, #ffdce9 100%) !important;
+            border-top: 1px solid rgba(255, 126, 179, 0.25) !important;
+            color: var(--pink-text-sub) !important;
+        }
+
+        .site-footer h4 {
+            color: var(--pink-text-main) !important;
+        }
+
+        .site-footer p {
+            color: var(--pink-text-sub) !important;
+        }
+
+        .site-footer strong {
+            color: var(--pink-accent-dark) !important;
+        }
+
+        .site-footer a {
+            color: var(--pink-text-main) !important;
+            border-bottom: 1px solid rgba(214, 51, 108, 0.3) !important;
+            transition: color 0.25s ease;
+        }
+
+        .site-footer a:hover {
+            color: var(--pink-accent) !important;
+        }
+
+        .site-footer .copyright {
+            color: #8f6c7c !important;
+        }
+
+        /* 반응형 모바일 최적화 */
+        @media (max-width: 768px) {
+            .pink-info-box {
+                padding: 28px 20px;
+            }
+            .pink-info-row {
+                flex-direction: column;
+                gap: 6px;
+            }
+            .pink-info-label,
+            .pink-info-value {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -46,7 +425,7 @@
   <section class="specialties-bg section-padding">
     <div class="container">
       
-      <h2 class="hero-sub-title aggro-text" style="text-align: center; margin-bottom: 50px; color: #fff;">
+      <h2 class="hero-sub-title aggro-text section-title-pink">
         Support System
       </h2>
 
@@ -98,10 +477,10 @@
     </div>
   </section>
 
-  <section class="activity-section section-padding" style="padding-top: 100px;">
+  <section class="activity-section section-padding" style="padding-top: 90px;">
     <div class="container">
       
-      <h2 class="hero-sub-title aggro-text" style="text-align: center; margin-bottom: 50px;">
+      <h2 class="hero-sub-title aggro-text section-title-pink">
         <span class="gradient-text">개인 활동 과정</span>
       </h2>
 
@@ -145,51 +524,51 @@
     </div>
   </section>
 
-  <!-- [리뉴얼 완료] 라이키(Likey) 구독형 플랫폼 맞춤형 크리에이터 섭외 정보 안내 섹션 -->
-  <section class="recruitment-info-section section-padding" style="border-top: 1px solid #222; padding: 80px 0 40px 0;">
+  <!-- 라이키(Likey) 구독형 플랫폼 맞춤형 크리에이터 섭외 정보 안내 섹션 -->
+  <section class="recruitment-info-section section-padding">
     <div class="container">
       
-      <h2 class="hero-sub-title aggro-text" style="text-align: center; margin-bottom: 40px; color: #fff; font-size: 2rem;">
-        <span style="color: #ff6b6b;">CREATOR</span> 섭외 정보 안내
+      <h2 class="hero-sub-title aggro-text section-title-pink" style="font-size: 2rem; margin-bottom: 36px;">
+        <span style="color: #ff5e95;">CREATOR</span> 섭외 정보 안내
       </h2>
 
-      <div style="max-width: 800px; margin: 0 auto; background: #141414; padding: 35px; border-radius: 12px; border: 1px solid #2a2a2a; color: #d1d1d1; font-family: 'Noto Sans KR', sans-serif; line-height: 1.8;">
+      <div class="pink-info-box reveal">
         
-        <p style="margin-bottom: 25px; font-size: 0.95rem; color: #888; border-bottom: 1px solid #2a2a2a; padding-bottom: 15px; text-align: center;">
+        <p class="pink-info-lead">
           라이키(Likey) 구독형 플랫폼 크리에이터 활동을 위한 공식 섭외 및 매니지먼트 안내입니다.
         </p>
 
-        <div style="display: flex; flex-direction: column; gap: 20px; font-size: 0.95rem;">
-          <div style="display: flex; border-bottom: 1px solid #1f1f1f; padding-bottom: 12px;">
-            <div style="width: 30%; font-weight: bold; color: #fff;">운영 / 매니지먼트</div>
-            <div style="width: 70%; color: #fff;">ADPLANTERS (애드플랜터스) · GENTLE STUDIO</div>
+        <div class="pink-info-list">
+          <div class="pink-info-row">
+            <div class="pink-info-label">운영 / 매니지먼트</div>
+            <div class="pink-info-value"><strong>ADPLANTERS (애드플랜터스)</strong> · GENTLE STUDIO</div>
           </div>
           
-          <div style="display: flex; border-bottom: 1px solid #1f1f1f; padding-bottom: 12px;">
-            <div style="width: 30%; font-weight: bold; color: #fff;">섭외 분야</div>
-            <div style="width: 70%;">라이키(Likey) 구독형 플랫폼 크리에이터 (개인 채널 운영, 팬 소통 및 유료 콘텐츠 제작)</div>
+          <div class="pink-info-row">
+            <div class="pink-info-label">섭외 분야</div>
+            <div class="pink-info-value">라이키(Likey) 구독형 플랫폼 크리에이터 (개인 채널 운영, 팬 소통 및 유료 콘텐츠 제작)</div>
           </div>
           
-          <div style="display: flex; border-bottom: 1px solid #1f1f1f; padding-bottom: 12px;">
-            <div style="width: 30%; font-weight: bold; color: #fff;">활동 방법</div>
-            <div style="width: 70%; color: #ff6b6b; font-weight: bold;">개인 프리랜서 활동 (자율 스케줄 운영 · 희망 시 1:1 촬영 및 컨설팅 지원)</div>
+          <div class="pink-info-row">
+            <div class="pink-info-label">활동 방법</div>
+            <div class="pink-info-value pink-info-highlight">개인 프리랜서 활동 (자율 스케줄 운영 · 희망 시 1:1 촬영 및 컨설팅 지원)</div>
           </div>
           
-          <div style="display: flex; border-bottom: 1px solid #1f1f1f; padding-bottom: 12px;">
-            <div style="width: 30%; font-weight: bold; color: #fff;">활동 지역</div>
-            <div style="width: 70%;">
-              <strong style="color: #fff;">전국구</strong> (거주 지역 무관, 장소에 구애받지 않는 자유로운 비대면 활동 가능)
+          <div class="pink-info-row">
+            <div class="pink-info-label">활동 지역</div>
+            <div class="pink-info-value">
+              <strong>전국구</strong> (거주 지역 무관, 장소에 구애받지 않는 자유로운 비대면 활동 가능)
             </div>
           </div>
           
-          <div style="display: flex; padding-bottom: 5px;">
-            <div style="width: 30%; font-weight: bold; color: #fff;">지원 방법</div>
-            <div style="width: 70%;">하단 공식 지원서 양식 제출 ➔ 내부 검토 ➔ 1:1 비대면/대면 미팅 진행 후 최종 섭외 및 활동 개시</div>
+          <div class="pink-info-row">
+            <div class="pink-info-label">지원 방법</div>
+            <div class="pink-info-value">하단 공식 지원서 양식 제출 ➔ 내부 검토 ➔ 1:1 비대면/대면 미팅 진행 후 최종 섭외 및 활동 개시</div>
           </div>
         </div>
 
-        <div style="background: #1c1c1c; padding: 20px; border-radius: 8px; font-size: 0.85rem; color: #888; margin-top: 30px; border: 1px dashed #333;">
-          <p style="margin: 0 0 8px 0; font-weight: bold; color: #ff6b6b;">⚠️ 안심 활동 준수 고지</p>
+        <div class="pink-info-notice">
+          <p class="pink-info-notice-title">⚠️ 안심 활동 준수 고지</p>
           - 본 스튜디오는 크리에이터의 자율성과 권익을 최우선으로 존중하며, 투명하고 안전한 매니지먼트 환경을 지향합니다.<br>
           - 미등록 다단계, 방문판매, 불법 사행성 행위와 일절 무관하며 라이키(Likey) 공식 구독 플랫폼 가이드라인을 준수하여 안전하게 활동이 진행됩니다.
         </div>
@@ -205,9 +584,9 @@
         <div class="container">
             <div class="reveal" style="text-align: center; margin-bottom: 50px;">
                 <h2 class="aggro-text" style="font-size: 2.5rem;">CREATE YOUR VALUE</h2>
-                <p style="color: #666; margin-top: 10px;">
+                <p style="color: #735463; margin-top: 10px;">
                     신규 크리에이터 지원서를 작성해 주세요. 
-                    <a href="work-details.html" target="_blank" style="color: #ff6b6b; text-decoration: underline dashed; margin-left:10px;">[구체적 업무 가이드 확인하기]</a>
+                    <a href="work-details.html" target="_blank" style="color: #ff5e95; text-decoration: underline dashed; margin-left: 10px; font-weight: 700;">[구체적 업무 가이드 확인하기]</a>
                 </p>
             </div>
 
@@ -235,7 +614,7 @@
                         <input type="text" id="user-address" name="entry.57993758" required placeholder="전체주소 입력">
                     </div>
                     <div class="form-group">
-                        <label for="user-msg">기타 문의 및 자기소개 <span style="font-size: 0.8em; color: #888; font-weight: normal; margin-left: 4px;">(선택)</span></label>
+                        <label for="user-msg">기타 문의 및 자기소개 <span style="font-size: 0.8em; color: #9c7c8b; font-weight: normal; margin-left: 4px;">(선택)</span></label>
                         <textarea id="user-msg" name="entry.560457822" rows="4" placeholder="내용을 입력해 주세요."></textarea>
                     </div>
                     <button type="submit" class="btn-submit aggro-text">지 원 하 기</button>
@@ -255,40 +634,40 @@
         </div>
     </section>
 
-    <!-- [수정 완료] 2단 균형 레이아웃 및 신뢰도 강화 푸터 -->
-    <footer class="site-footer" style="border-top: 1px solid rgba(255, 255, 255, 0.08);">
+    <!-- 2단 균형 레이아웃 및 샤랄라 로즈 톤 푸터 -->
+    <footer class="site-footer">
         <div class="container">
-            <div class="footer-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; padding-bottom: 36px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); text-align: left;">
+            <div class="footer-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; padding-bottom: 36px; border-bottom: 1px solid rgba(255, 126, 179, 0.25); text-align: left;">
                 
                 <!-- 1. 운영사 정보 (애드플랜터스) -->
                 <div class="footer-item">
-                    <h4 style="font-size: 1rem; letter-spacing: 0.08em; margin-bottom: 14px; color: #ffffff;">ADPLANTERS Co.</h4>
-                    <p style="line-height: 1.9; font-size: 0.9rem; color: #a0a0a0; margin: 0;">
-                        <strong style="color: #e0e0e0;">애드플랜터스</strong><br>
+                    <h4 style="font-size: 1rem; letter-spacing: 0.08em; margin-bottom: 14px;">ADPLANTERS Co.</h4>
+                    <p style="line-height: 1.9; font-size: 0.9rem; margin: 0;">
+                        <strong>애드플랜터스</strong><br>
                         소재지 : 서울시 강서구 마곡중앙6로 63, 688호<br>
                         사업자등록번호 : 255-41-00622<br>
-                        비즈니스 문의 : <a href="mailto:adp@adplanters.com" style="color: #d0d0d0; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.25);">adp@adplanters.com</a>
+                        비즈니스 문의 : <a href="mailto:adp@adplanters.com" style="text-decoration: none;">adp@adplanters.com</a>
                     </p>
                 </div>
 
                 <!-- 2. 스튜디오 정보 (젠틀스튜디오) -->
                 <div class="footer-item">
-                    <h4 style="font-size: 1rem; letter-spacing: 0.08em; margin-bottom: 14px; color: #ffffff;">GENTLE STUDIO</h4>
-                    <p style="line-height: 1.9; font-size: 0.9rem; color: #a0a0a0; margin: 0;">
-                        <strong style="color: #e0e0e0;">젠틀스튜디오</strong><br>
+                    <h4 style="font-size: 1rem; letter-spacing: 0.08em; margin-bottom: 14px;">GENTLE STUDIO</h4>
+                    <p style="line-height: 1.9; font-size: 0.9rem; margin: 0;">
+                        <strong>젠틀스튜디오</strong><br>
                         소재지 : 서울시 강서구 공항대로194, 1007-1호<br>
                         운영 및 매니지먼트 : 애드플랜터스 (ADPLANTERS Co.)<br>
                         <span style="display: inline-flex; gap: 14px; margin-top: 6px; font-size: 0.85rem;">
-                            <a href="privacy.html" target="_blank" style="color: #cccccc; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.25);">개인정보처리방침</a>
-                            <a href="work-details.html" target="_blank" style="color: #cccccc; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.25);">업무 가이드</a>
+                            <a href="privacy.html" target="_blank" style="text-decoration: none;">개인정보처리방침</a>
+                            <a href="work-details.html" target="_blank" style="text-decoration: none;">업무 가이드</a>
                         </span>
                     </p>
                 </div>
 
             </div>
 
-            <!-- 하단 카피라이트 (2017년 설립 업력 및 신뢰감 강조) -->
-            <div class="copyright" style="padding-top: 24px; font-size: 0.82rem; letter-spacing: 0.06em; color: #777777; text-align: center;">
+            <!-- 하단 카피라이트 -->
+            <div class="copyright" style="padding-top: 24px; font-size: 0.82rem; letter-spacing: 0.06em; text-align: center;">
                 Copyright © 2017 ADPLANTERS. All Rights Reserved.
             </div>
         </div>
