@@ -123,7 +123,8 @@
 
         .specialties-bg,
         .activity-section,
-        .recruitment-info-section {
+        .recruitment-info-section,
+        .special-account-section {
             background: transparent !important;
         }
 
@@ -179,10 +180,209 @@
             font-weight: 700;
         }
 
-        /* 넘버링 포인트 컬러 (로즈 / 피치 / 라벤더 파스텔 조화) */
+        /* 넘버링 포인트 컬러 */
         .biz-icon.id-color { color: #ff5e95 !important; }
         .biz-icon.time-color { color: #ff85a2 !important; }
         .biz-icon.pay-color { color: #c77dff !important; }
+
+        /* =========================================================
+           [신규 추가] 스페셜계정 혜택 배너 & 일반 회원 비교 섹션
+        ========================================================= */
+        .special-account-section {
+            padding: 85px 0 50px 0;
+            border-top: 1px solid rgba(255, 138, 175, 0.22);
+        }
+
+        /* 핵심 메인 배너 (절제된 쉬머 적용) */
+        .special-banner {
+            position: relative;
+            overflow: hidden;
+            max-width: 960px;
+            margin: 0 auto 40px auto;
+            padding: 44px 36px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, #ff5e95 0%, #ff82ac 52%, #ffa8c8 100%);
+            color: #ffffff;
+            text-align: center;
+            box-shadow: 0 20px 48px rgba(255, 94, 149, 0.28);
+        }
+
+        .special-banner::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(
+                110deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.26) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-22deg);
+            animation: softShimmer 5.2s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .special-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(8px);
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            padding: 6px 16px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+
+        .special-banner h3 {
+            font-size: 1.95rem;
+            line-height: 1.38;
+            margin: 0 0 14px 0;
+            color: #ffffff !important;
+            word-break: keep-all;
+        }
+
+        .special-banner p {
+            font-size: 1.02rem;
+            line-height: 1.75;
+            margin: 0 auto;
+            max-width: 680px;
+            color: rgba(255, 255, 255, 0.94);
+            word-break: keep-all;
+        }
+
+        .special-banner strong {
+            color: #fff59d;
+            font-weight: 900;
+        }
+
+        /* 일반 회원 vs 스페셜계정 2단 비교 그리드 */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .compare-card {
+            border-radius: 22px;
+            padding: 36px 30px;
+            font-family: 'Noto Sans KR', sans-serif;
+            transition: all 0.4s var(--ease-luxury);
+            position: relative;
+        }
+
+        /* 일반 회원 카드 */
+        .compare-card.normal {
+            background: rgba(255, 255, 255, 0.62);
+            border: 1px solid rgba(180, 145, 160, 0.28);
+            color: var(--pink-text-sub);
+        }
+
+        /* 스페셜계정 카드 (강조) */
+        .compare-card.special {
+            background: rgba(255, 255, 255, 0.96);
+            border: 2px solid var(--pink-accent);
+            box-shadow: 0 18px 44px rgba(255, 94, 149, 0.2);
+            color: var(--pink-text-main);
+        }
+
+        .compare-card.special:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 52px rgba(255, 94, 149, 0.28);
+        }
+
+        .compare-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+            letter-spacing: 0.04em;
+        }
+
+        .compare-card.normal .compare-tag {
+            background: #f0e4e9;
+            color: #8c6d7b;
+        }
+
+        .compare-card.special .compare-tag {
+            background: linear-gradient(135deg, #ff5e95, #ff85b3);
+            color: #ffffff;
+            box-shadow: 0 6px 14px rgba(255, 94, 149, 0.28);
+        }
+
+        .compare-card h4 {
+            font-size: 1.38rem;
+            margin: 0 0 8px 0;
+            font-weight: 900;
+        }
+
+        .compare-card.normal h4 {
+            color: #7d626e;
+        }
+
+        .compare-card.special h4 {
+            color: var(--pink-accent-dark);
+        }
+
+        .compare-sub {
+            font-size: 0.9rem;
+            margin: 0 0 24px 0;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(255, 126, 179, 0.2);
+        }
+
+        .compare-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .compare-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .compare-icon {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 900;
+            margin-top: 2px;
+        }
+
+        .compare-card.normal .compare-icon {
+            background: #eee2e7;
+            color: #9e828f;
+        }
+
+        .compare-card.special .compare-icon {
+            background: rgba(255, 94, 149, 0.14);
+            color: var(--pink-accent);
+        }
+
+        .compare-card.special .compare-list strong {
+            color: var(--pink-accent-dark);
+        }
 
         /* 4. 개인 활동 과정 스텝 카드 */
         .step-item {
@@ -374,6 +574,19 @@
 
         /* 반응형 모바일 최적화 */
         @media (max-width: 768px) {
+            .special-banner {
+                padding: 32px 22px;
+            }
+            .special-banner h3 {
+                font-size: 1.45rem;
+            }
+            .compare-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .compare-card {
+                padding: 28px 22px;
+            }
             .pink-info-box {
                 padding: 28px 20px;
             }
@@ -466,6 +679,86 @@
     </div>
   </section>
 
+  <!-- [신규 추가] 일반 회원 vs 스페셜계정 차이점 및 수수료 할인 혜택 배너 섹션 -->
+  <section class="special-account-section">
+    <div class="container">
+      
+      <h2 class="hero-sub-title aggro-text section-title-pink" style="margin-bottom: 34px;">
+        왜 <span class="gradient-text">스페셜계정</span>으로 시작해야 할까요?
+      </h2>
+
+      <!-- 핵심 혜택 강조 배너 -->
+      <div class="special-banner reveal">
+        <span class="special-badge">EXCLUSIVE PRIVILEGE · SPECIAL ACCOUNT</span>
+        <h3 class="aggro-text">
+          같은 매출, 완전히 다른 실수령액!<br>
+          플랫폼 수수료 대폭 할인 <strong>스페셜계정</strong> 권한 부여
+        </h3>
+        <p>
+          혼자 일반 회원으로 가입해 높은 플랫폼 수수료를 그대로 부담하지 마세요.<br>
+          젠틀스튜디오 공식 파트너십을 통해 개설되는 <strong>스페셜계정</strong>은<br>
+          <strong>플랫폼 수수료 대폭 할인 혜택</strong>이 적용되어, 동일한 활동량으로도 압도적으로 높은 순수익률을 가져갈 수 있습니다.
+        </p>
+      </div>
+
+      <!-- 일반 회원 vs 스페셜계정 비교 카드 -->
+      <div class="compare-grid">
+        
+        <!-- 일반 회원 -->
+        <div class="compare-card normal reveal">
+          <span class="compare-tag">GENERAL ACCOUNT</span>
+          <h4>일반 개인 회원</h4>
+          <p class="compare-sub">별도 제휴 없이 단독으로 가입·운영하는 경우</p>
+          <ul class="compare-list">
+            <li>
+              <span class="compare-icon">✕</span>
+              <span>플랫폼 기본 수수료 100% 그대로 부담 (수익률 저하)</span>
+            </li>
+            <li>
+              <span class="compare-icon">✕</span>
+              <span>초기 팬 유입 및 매출 상승 전략을 혼자 시행착오하며 해결</span>
+            </li>
+            <li>
+              <span class="compare-icon">✕</span>
+              <span>콘텐츠 기획·촬영·보정까지 모든 제작 과정을 단독 부담</span>
+            </li>
+            <li>
+              <span class="compare-icon">✕</span>
+              <span>이미지 무단 유출 및 악성 유저 발생 시 개인이 직접 대응</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 스페셜계정 -->
+        <div class="compare-card special reveal">
+          <span class="compare-tag">★ GENTLE STUDIO EXCLUSIVE</span>
+          <h4>스페셜계정 (Special Account)</h4>
+          <p class="compare-sub">젠틀스튜디오 공식 승인을 통해 부여되는 프리미엄 권한</p>
+          <ul class="compare-list">
+            <li>
+              <span class="compare-icon">✓</span>
+              <span><strong>플랫폼 수수료 대폭 할인 적용</strong>으로 실수령 수익률 극대화</span>
+            </li>
+            <li>
+              <span class="compare-icon">✓</span>
+              <span><strong>1:1 전담 수익화 컨설팅</strong> 및 초기 고정 팬덤 구축 전략 제공</span>
+            </li>
+            <li>
+              <span class="compare-icon">✓</span>
+              <span><strong>고품격 1:1 맞춤 촬영 지원</strong> 및 유료 콘텐츠 기획 가이드</span>
+            </li>
+            <li>
+              <span class="compare-icon">✓</span>
+              <span><strong>24시간 보안 모니터링</strong> 및 무단 배포 강력 법적 대응 케어</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
   <section class="activity-section section-padding" style="padding-top: 90px;">
     <div class="container">
       
@@ -498,7 +791,7 @@
         
         <div class="step-item reveal">
           <span class="step-num">STEP 04</span>
-          <p class="step-text">계정 생성</p>
+          <p class="step-text">스페셜계정 생성</p>
         </div>
         
         <div class="step-arrow"></div>
@@ -535,7 +828,7 @@
           
           <div class="pink-info-row">
             <div class="pink-info-label">섭외 분야</div>
-            <div class="pink-info-value">라이키(Likey) 구독형 플랫폼 크리에이터 (개인 채널 운영, 팬 소통 및 유료 콘텐츠 제작)</div>
+            <div class="pink-info-value">라이키(Likey) 구독형 플랫폼 크리에이터 (스페셜계정 운영, 팬 소통 및 유료 콘텐츠 제작)</div>
           </div>
           
           <div class="pink-info-row">
@@ -574,7 +867,7 @@
             <div class="reveal" style="text-align: center; margin-bottom: 50px;">
                 <h2 class="aggro-text" style="font-size: 2.5rem;">CREATE YOUR VALUE</h2>
                 <p style="color: #735463; margin-top: 10px;">
-                    신규 크리에이터 지원서를 작성해 주세요. 
+                    스페셜계정 크리에이터 지원서를 작성해 주세요. 
                     <a href="work-details.html" target="_blank" style="color: #ff5e95; text-decoration: underline dashed; margin-left: 10px; font-weight: 700;">[구체적 업무 가이드 확인하기]</a>
                 </p>
             </div>
