@@ -257,28 +257,42 @@
         </div>
     </section>
 
-    <footer class="site-footer">
+    <!-- [수정 완료] 2단 균형 레이아웃 및 신뢰도 강화 푸터 -->
+    <footer class="site-footer" style="border-top: 1px solid rgba(255, 255, 255, 0.08);">
         <div class="container">
-            <div class="footer-grid">
+            <div class="footer-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; padding-bottom: 36px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); text-align: left;">
+                
+                <!-- 1. 운영사 정보 (애드플랜터스) -->
                 <div class="footer-item">
-                    <h4>ADPLANTERS Co.</h4>
-                    <p>애드플랜터스<br>
-                    소재지:서울시 강서구 공항대로194 10층(마곡동)<br>
-                    사업자등록번호:255-41-00622<br>
-                    비즈니스 문의:adp@adplanters.com</p>
+                    <h4 style="font-size: 1rem; letter-spacing: 0.08em; margin-bottom: 14px; color: #ffffff;">ADPLANTERS Co.</h4>
+                    <p style="line-height: 1.9; font-size: 0.9rem; color: #a0a0a0; margin: 0;">
+                        <strong style="color: #e0e0e0;">애드플랜터스</strong><br>
+                        소재지 : 서울시 강서구 마곡중앙6로 63, 688호<br>
+                        사업자등록번호 : 255-41-00622<br>
+                        비즈니스 문의 : <a href="mailto:adp@adplanters.com" style="color: #d0d0d0; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.25);">adp@adplanters.com</a>
+                    </p>
                 </div>
+
+                <!-- 2. 스튜디오 정보 (젠틀스튜디오) -->
                 <div class="footer-item">
-                    <h4>PARTNER. FLYHIGH</h4>
-                    <p>유한회사 플라이하이<br>
-                    서울특별시 강남구 강남대로112길47,2층31호(역삼동)</p>
+                    <h4 style="font-size: 1rem; letter-spacing: 0.08em; margin-bottom: 14px; color: #ffffff;">GENTLE STUDIO</h4>
+                    <p style="line-height: 1.9; font-size: 0.9rem; color: #a0a0a0; margin: 0;">
+                        <strong style="color: #e0e0e0;">젠틀스튜디오</strong><br>
+                        소재지 : 서울시 강서구 공항대로194, 1007-1호<br>
+                        운영 및 매니지먼트 : 애드플랜터스 (ADPLANTERS Co.)<br>
+                        <span style="display: inline-flex; gap: 14px; margin-top: 6px; font-size: 0.85rem;">
+                            <a href="privacy.html" target="_blank" style="color: #cccccc; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.25);">개인정보처리방침</a>
+                            <a href="work-details.html" target="_blank" style="color: #cccccc; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.25);">업무 가이드</a>
+                        </span>
+                    </p>
                 </div>
-                <div class="footer-item">
-                    <h4>PARTNER. FRANK STORE</h4>
-                    <p>주식회사 프랭크스토어<br>
-                     서울특별시 강남구 봉은사로 213, 11층(논현동, 센트럴타워)</p>
-                </div>
+
             </div>
-            <div class="copyright">ADplanters &copy; 2026. ALL RIGHTS RESERVED.</div>
+
+            <!-- 하단 카피라이트 (2017년 설립 업력 및 신뢰감 강조) -->
+            <div class="copyright" style="padding-top: 24px; font-size: 0.82rem; letter-spacing: 0.06em; color: #777777; text-align: center;">
+                Copyright © 2017 ADPLANTERS. All Rights Reserved.
+            </div>
         </div>
     </footer>
 
